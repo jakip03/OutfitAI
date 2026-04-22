@@ -1,40 +1,26 @@
-import { Link, Stack } from 'expo-router';
-import { StyleSheet } from 'react-native';
-
-import { Text, View } from '@/components/Themed';
+import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { useRouter } from 'expo-router';
+import { Ionicons } from '@expo/vector-icons';
+import { useTheme } from '../hooks/useTheme';
 
 export default function NotFoundScreen() {
-  return (
-    <>
-      <Stack.Screen options={{ title: 'Oops!' }} />
-      <View style={styles.container}>
-        <Text style={styles.title}>This screen doesn't exist.</Text>
+  const { colors } = useTheme();
+  const router = useRouter();
 
-        <Link href="/" style={styles.link}>
-          <Text style={styles.linkText}>Go to home screen!</Text>
-        </Link>
-      </View>
-    </>
+  return (
+    <View style={[styles.container, { backgroundColor: colors.background }]}>
+      <Ionicons name="alert-circle-outline" size={64} color={colors.textMuted} />
+      <Text style={[styles.title, { color: colors.text }]}>Page Not Found</Text>
+      <TouchableOpacity onPress={() => router.replace('/(tabs)')} style={[styles.btn, { backgroundColor: colors.accent }]}>
+        <Text style={styles.btnText}>Go Home</Text>
+      </TouchableOpacity>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-    padding: 20,
-  },
-  title: {
-    fontSize: 20,
-    fontWeight: 'bold',
-  },
-  link: {
-    marginTop: 15,
-    paddingVertical: 15,
-  },
-  linkText: {
-    fontSize: 14,
-    color: '#2e78b7',
-  },
+  container: { flex: 1, justifyContent: 'center', alignItems: 'center', padding: 20 },
+  title: { fontSize: 22, fontFamily: 'PlayfairDisplay_700Bold', marginTop: 16, marginBottom: 24 },
+  btn: { paddingHorizontal: 24, paddingVertical: 12, borderRadius: 12 },
+  btnText: { color: '#fff', fontSize: 15, fontFamily: 'Inter_600SemiBold' },
 });
